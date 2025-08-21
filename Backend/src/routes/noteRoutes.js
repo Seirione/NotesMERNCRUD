@@ -1,11 +1,12 @@
 import express from "express"
-import { deleteAllNotes, getAllNotes, postAllNotes, updateAllNotes } from "../controllers/notescontrolllers.js";
+import { deleteAllNotes, getAllNotes, postAllNotes, getNoteByID, updateAllNotes, } from "../controllers/notescontrolllers.js";
 
 
 const router = express.Router();
 
 
 router.get("/", getAllNotes);
+router.get("/:id", getNoteByID);
 router.post("/",postAllNotes);
 router.put("/:id", updateAllNotes);
 router.delete("/:id", deleteAllNotes);

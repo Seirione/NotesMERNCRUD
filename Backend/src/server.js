@@ -5,15 +5,25 @@ import {connectDB} from "./config/db.js" // this how to call when using a method
 
 
 import dotenv from "dotenv";
+import rateLimiter from "./middleware/ratelimiter.js";
 
-
+import cors from 'cors';
 
 // Create the Express
 const app = express();
 
 
-app.use(express.json());
-app.use("/api/notes", noteRoutes)
+app.use(express.json()); //this is a middleware  will parse the body to json?
+
+// app.use((request, response, next)=>{
+//     console.log (`${request.method} , ${request.url}`)
+//     console.log ("we can send a new Request Function")
+//     next();
+// });
+app.use(cors());
+app.use(rateLimiter) ;
+
+app.use("/api/notes", noteRoutes);
 
 
 

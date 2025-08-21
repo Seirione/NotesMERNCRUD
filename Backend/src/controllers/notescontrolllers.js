@@ -1,20 +1,17 @@
-import Notes from "../models/Note.js"
+import Notes from "../models/Note.js";
 
 
 // export const getAllNotes = (request , response)=>{
 //     response.status(200).send("You get Fetched");
 // }
 
-
-export async function getAllNotes(request, response){
-
-  // 
+export async function getAllNotes(_, res) {
   try {
-    const notes= await Notes.find();
-    response.status(200).json(notes);
+    const notes = await Notes.find().sort({ createdAt: -1 }); // -1 will sort in desc. order (newest first)
+    res.status(200).json(notes);
   } catch (error) {
-    console.log('Something went wrong while fetching the data: ',error);
-    response.status(500).json({message:"Eternal Error"})
+    console.error("Error in getAllNotes controller", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 }
 
@@ -44,6 +41,40 @@ export async function postAllNotes(request , response){
   } catch (error) {
     console.log('Something went wrong while creating the data: ',error);
     response.status(500).json({message:"Eternal Error"})
+  }
+}
+
+
+// export async function getNoteByID(request , response){
+//    try {
+//       const {title, content, name} = request.body;
+//       const findNote = await Notes.findById(request.params.id,{
+//            title, content, name 
+//       });
+    
+
+//      // Log the updated note
+//      console.log('The item was fetched sucessfully ', findNote);
+//       response.status(201).json({message:"fetched item Sucessfully", findNote})
+
+
+//   } catch (error) {
+//     console.log('Something went wrong while fetching the data: ',error);
+//     response.status(500).json({message:"Eternal Error"})
+//   }
+// }
+
+
+
+
+export async function getNoteByID(req, res) {
+  try {
+    const note = await Notes.findById(req.params.id);
+    if (!note) return res.status(404).json({ message: "Note not found!" });
+    res.json(note);
+  } catch (error) {
+    console.error("Error in getNoteById controller", error);
+    res.status(500).json({ message: "Internal server error", error });
   }
 }
 
@@ -89,6 +120,8 @@ export async function updateAllNotes(request, response) {
 // }
 
 
+
+
 export async function deleteAllNotes(request, response) {
   try {
     // You don't need to extract title, content, name for deletion
@@ -103,4 +136,6 @@ export async function deleteAllNotes(request, response) {
     console.log('Something went wrong while deleting the data: ', error);
     response.status(500).json({ message: "Eternal Error" });
   }
+
+  
 }
